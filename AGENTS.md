@@ -32,7 +32,7 @@ One job per file; each `.c` has a `.h` saying what it offers.
 ## Rules
 
 - **Keep it plain C11 and small.** Warnings are errors (`-Wall -Wextra -Werror`). No dynamic allocation. No blocking waits without a timeout.
-- **The USB interface is public.** VID:PID `1209:b1c0` (tinyVision's pico-ice ID), the product name `pico2-ice-dfu` (which tells this firmware apart from tinyVision's, reporting `pico-ice` on the same ID), the interface order, the DFU alternate settings and their meaning, the serial port order and the 1200-baud boot loader request are what users and tools rely on. Change them only on purpose, and update the README in the same change. Raise `USB_BCD_DEVICE` when the USB interface changes.
+- **The USB interface is public.** VID:PID `1209:b1c0` (tinyVision's pico-ice ID), the manufacturer `tinyVision.ai Inc.` (the board's maker), the product name `pico2-ice-dfu` (which tells this firmware apart from tinyVision's, reporting `pico-ice` on the same ID), the interface order, the DFU alternate settings and their meaning, the serial port order and the 1200-baud boot loader request are what users and tools rely on. Change them only on purpose, and update the README in the same change. Raise `USB_BCD_DEVICE` when the USB interface changes.
 - **Never leave the FPGA bus driven** when the RP2350 is done with it: `fpga_release_spi_pins()` makes every shared pin an input.
 - **Errors go to the host as DFU status codes**, never silently succeed.
 - **The pin facts come from the pico2-ice schematic.** Don't guess a pin; say where a new one comes from in `board.h`.

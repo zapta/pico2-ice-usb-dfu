@@ -26,7 +26,7 @@
 // can tell them apart.
 #define USB_VID         0x1209
 #define USB_PID         0xB1C0
-#define USB_BCD_DEVICE  0x0400
+#define USB_BCD_DEVICE  0x0500
 
 enum {
     ITF_UART_B_CTRL = 0,
@@ -174,7 +174,7 @@ bool tud_vendor_control_xfer_cb(uint8_t rhport, uint8_t stage, tusb_control_requ
 // --- Strings ---
 
 static const char *const strings[] = {
-    [STR_MANUFACTURER] = "pico2-ice-usb-dfu",
+    [STR_MANUFACTURER] = "tinyVision.ai Inc.",  // the board's maker, as in its own firmware
     [STR_PRODUCT]      = "pico2-ice-dfu",
     [STR_UART_A]       = "UART A (FPGA pins 9 RX, 11 TX)",
     [STR_UART_B]       = "UART B (FPGA pins 26 RX, 23 TX)",
