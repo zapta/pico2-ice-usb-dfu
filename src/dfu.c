@@ -37,6 +37,7 @@ static bool flash_bitstream;       // the flash download is an FPGA bitstream
 static absolute_time_t last_request;
 
 // Each page written is read back into this, to verify it.
+uint8_t diag_fail[24];
 static uint8_t verify_buffer[FPGA_FLASH_PAGE_SIZE];
 
 // An iCE40 bitstream has its sync word near its start, after a short
@@ -119,6 +120,10 @@ static uint8_t write_flash(const uint8_t *data, uint32_t len)
         }
         fpga_flash_read(offset, verify_buffer, n);
         if (memcmp(verify_buffer, data, n) != 0) {
+            diag_fail[0] = 0xF0; diag_fail[1] = (uint8_t)(offset >> 8); diag_fail[2] = (uint8_t)offset;
+            diag_fail[3] = (uint8_t)n; diag_fail[4] = (uint8_t)len; diag_fail[5] = (uint8_t)(len >> 8);
+            memcpy(diag_fail + 6, data, 8); memcpy(diag_fail + 14, verify_buffer, 8);
+            diag_fail[22] = fpga_flash_sr1();
             return DFU_STATUS_ERR_VERIFY;
         }
         offset += n;
@@ -183,7 +188,7 @@ uint16_t tud_dfu_upload_cb(uint8_t alt, uint16_t block_num, uint8_t *data, uint1
     if (alt != DFU_ALT_FLASH) {
         if (block_num != 0) return 0;
         start_session(SESSION_FLASH_UPLOAD);
-        uint16_t n = (uint16_t)fpga_flash_diag(data);
+        memcpy(data, diag_fail, 24); uint16_t n = 24 + (uint16_t)fpga_flash_diag(data + 24);
         end_session();
         return n;
     }

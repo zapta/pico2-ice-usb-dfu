@@ -28,4 +28,6 @@ bool fpga_flash_program_page(uint32_t addr, const uint8_t *data, size_t len);
 
 size_t fpga_flash_diag(uint8_t *out);
 
+uint8_t fpga_flash_sr1(void);
+
 #endif

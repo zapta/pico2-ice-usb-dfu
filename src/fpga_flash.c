@@ -110,6 +110,8 @@ bool fpga_flash_program_page(uint32_t addr, const uint8_t *data, size_t len)
 }
 
 // DIAGNOSTIC ONLY (branch diag-flash-status, never merged).
+uint8_t fpga_flash_sr1(void);
+uint8_t fpga_flash_sr1(void) { uint8_t c = 0x05, v; select(); spi_write_blocking(BOARD_SPI, &c, 1); spi_read_blocking(BOARD_SPI, 0, &v, 1); deselect(); return v; }
 static uint8_t sr1(void)
 {
     uint8_t c = 0x05, v;
