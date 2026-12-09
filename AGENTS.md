@@ -7,7 +7,7 @@ The spec for AI agents (and people) changing this repo. Read it before changing 
 Firmware for the RP2350 on the pico2-ice board (RP2350B + Lattice iCE40UP5K FPGA + 4 MB SPI flash). It makes the board one USB device with:
 
 - DFU 1.1 (interface 4) with two alternate settings: **0 Flash** (download writes the FPGA's flash from address 0, upload reads it back; afterwards the FPGA starts from flash) and **1 CRAM** (download loads a bitstream into the FPGA directly; no upload).
-- Two CDC ACM serial ports, **UART A** (interfaces 0–1, `uart0`) and **UART B** (interfaces 2–3, `uart1`), each bridged to a UART wired to the FPGA.
+- Two CDC ACM serial ports, **UART A** (interfaces 2–3, `uart0`) and **UART B** (interfaces 0–1, `uart1`), each bridged to a UART wired to the FPGA. UART B comes first, as on the board's earlier DFU firmware, so tools that know the board (Logix Catalog's `pico2-ice-dfu`) find UART A on interface 2 with either firmware.
 
 It is a standalone project: no compatibility with the pico-ice SDK, its firmware or its USB IDs is wanted. Users install it as a UF2 file and program the FPGA with standard DFU tools such as `dfu-util`; nothing in it is specific to any particular host tool, and it must stay that way.
 

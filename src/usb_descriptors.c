@@ -2,8 +2,11 @@
 //
 // What the board tells the host about itself over USB.
 //
-//   interfaces 0-1: serial port "UART A" (CDC ACM)
-//   interfaces 2-3: serial port "UART B" (CDC ACM)
+//   interfaces 0-1: serial port "UART B" (CDC ACM)
+//   interfaces 2-3: serial port "UART A" (CDC ACM)
+//
+// UART B comes first, as on the board's earlier DFU firmware, so tools
+// that know the board find UART A on interface 2 with either firmware.
 //   interface 4:    DFU, alternate settings "Flash" and "CRAM"
 //
 // A Microsoft OS 2.0 descriptor makes Windows give the DFU interface
@@ -20,13 +23,13 @@
 // pid.codes test VID/PID pair, shared by open hardware projects.
 #define USB_VID         0x1209
 #define USB_PID         0xB1C0
-#define USB_BCD_DEVICE  0x0200
+#define USB_BCD_DEVICE  0x0300
 
 enum {
-    ITF_UART_A_CTRL = 0,
-    ITF_UART_A_DATA,
-    ITF_UART_B_CTRL,
+    ITF_UART_B_CTRL = 0,
     ITF_UART_B_DATA,
+    ITF_UART_A_CTRL,
+    ITF_UART_A_DATA,
     ITF_DFU,
     ITF_COUNT,
 };
@@ -42,12 +45,12 @@ enum {
     STR_DFU_CRAM,
 };
 
-#define EP_UART_A_NOTIFY 0x81
-#define EP_UART_A_OUT    0x02
-#define EP_UART_A_IN     0x82
-#define EP_UART_B_NOTIFY 0x83
-#define EP_UART_B_OUT    0x04
-#define EP_UART_B_IN     0x84
+#define EP_UART_B_NOTIFY 0x81
+#define EP_UART_B_OUT    0x02
+#define EP_UART_B_IN     0x82
+#define EP_UART_A_NOTIFY 0x83
+#define EP_UART_A_OUT    0x04
+#define EP_UART_A_IN     0x84
 
 // Vendor request code the host uses to fetch the MS OS 2.0 descriptor.
 #define VENDOR_REQUEST_MICROSOFT 1
@@ -87,10 +90,10 @@ const uint8_t *tud_descriptor_device_cb(void)
 
 static const uint8_t configuration_descriptor[] = {
     TUD_CONFIG_DESCRIPTOR(1, ITF_COUNT, 0, CONFIG_TOTAL_LEN, 0x00, 500),
-    TUD_CDC_DESCRIPTOR(ITF_UART_A_CTRL, STR_UART_A, EP_UART_A_NOTIFY, 8,
-                       EP_UART_A_OUT, EP_UART_A_IN, CFG_TUD_CDC_EP_BUFSIZE),
     TUD_CDC_DESCRIPTOR(ITF_UART_B_CTRL, STR_UART_B, EP_UART_B_NOTIFY, 8,
                        EP_UART_B_OUT, EP_UART_B_IN, CFG_TUD_CDC_EP_BUFSIZE),
+    TUD_CDC_DESCRIPTOR(ITF_UART_A_CTRL, STR_UART_A, EP_UART_A_NOTIFY, 8,
+                       EP_UART_A_OUT, EP_UART_A_IN, CFG_TUD_CDC_EP_BUFSIZE),
     TUD_DFU_DESCRIPTOR(ITF_DFU, DFU_ALT_COUNT, STR_DFU_FLASH, DFU_ATTRIBUTES,
                        DFU_DETACH_TIMEOUT_MS, CFG_TUD_DFU_XFER_BUFSIZE),
 };

@@ -25,10 +25,11 @@ typedef struct {
     volatile uint32_t rx_tail;  // written by the task
 } bridge_t;
 
-// Bridge N is USB serial port N (CDC interface N).
+// Bridge N is USB serial port N (CDC instance N, in the configuration
+// descriptor's order): UART B first, then UART A (usb_descriptors.c).
 static bridge_t bridges[UART_BRIDGE_COUNT] = {
-    { .uart = BOARD_UART_A, .tx_pin = BOARD_UART_A_TX_PIN, .rx_pin = BOARD_UART_A_RX_PIN },
     { .uart = BOARD_UART_B, .tx_pin = BOARD_UART_B_TX_PIN, .rx_pin = BOARD_UART_B_RX_PIN },
+    { .uart = BOARD_UART_A, .tx_pin = BOARD_UART_A_TX_PIN, .rx_pin = BOARD_UART_A_RX_PIN },
 };
 
 static void receive(bridge_t *b)
