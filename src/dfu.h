@@ -14,11 +14,10 @@
 #ifndef DFU_H
 #define DFU_H
 
-enum {
-    DFU_ALT_FLASH = 0,
-    DFU_ALT_CRAM  = 1,
-    DFU_ALT_COUNT = 2,
-};
+#define DFU_ALT_FLASH 0
+#define DFU_ALT_CRAM  1
+// A plain number: TinyUSB's descriptor macro pastes it into a name.
+#define DFU_ALT_COUNT 2
 
 // Ends a session the host has abandoned. Call often from the main loop.
 void dfu_task(void);

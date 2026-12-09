@@ -18,7 +18,11 @@ int main(void)
     fpga_init();
     fpga_cram_init();
     uart_bridge_init();
-    tusb_init();
+    const tusb_rhport_init_t usb_device = {
+        .role = TUSB_ROLE_DEVICE,
+        .speed = TUSB_SPEED_FULL,
+    };
+    tusb_init(0, &usb_device);
 
     while (true) {
         tud_task();
