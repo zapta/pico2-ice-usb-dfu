@@ -32,8 +32,8 @@ Download `pico2-ice-usb-dfu-<date>.uf2` from the [release marked **Latest**](htt
 | Vendor and product ID | `1209:b1c0` (a [pid.codes](https://pid.codes) test ID) |
 | Product name | `pico2-ice` |
 | Serial number | the RP2350's unique ID |
-| Interfaces 0–1 | serial port **UART A** |
-| Interfaces 2–3 | serial port **UART B** |
+| Interfaces 0–1 | serial port **UART B** |
+| Interfaces 2–3 | serial port **UART A** |
 | Interface 4 | DFU, alternate settings 0 **Flash** and 1 **CRAM** |
 
 ### Programming the FPGA
@@ -64,16 +64,16 @@ DFU reports errors as DFU errors, so `dfu-util` fails when something goes wrong:
 
 | Port | RP2350 UART | Data from the FPGA (FPGA's TX) | Data to the FPGA (FPGA's RX) |
 | --- | --- | --- | --- |
-| UART A (interfaces 0–1) | `uart0` | FPGA pin 11 (RP2350 GPIO 29) | FPGA pin 9 (RP2350 GPIO 28) |
-| UART B (interfaces 2–3) | `uart1` | FPGA pin 23 (RP2350 GPIO 25) | FPGA pin 26 (RP2350 GPIO 24) |
+| UART A (interfaces 2–3) | `uart0` | FPGA pin 11 (RP2350 GPIO 29) | FPGA pin 9 (RP2350 GPIO 28) |
+| UART B (interfaces 0–1) | `uart1` | FPGA pin 23 (RP2350 GPIO 25) | FPGA pin 26 (RP2350 GPIO 24) |
 
 The settings your computer opens a port with (baud rate, data bits, parity, stop bits) are the UART's; the default is 115200 8N1. There is no flow control. Opening a port at 1200 baud restarts the board in its USB boot loader instead.
 
 How the ports are named:
 
-- **macOS:** two `/dev/cu.usbmodem…` ports; the one whose name ends with the lower number is UART A.
-- **Linux:** `/dev/ttyACM<n>`; `/dev/serial/by-id/` names each one with its interface number (`-if00` UART A, `-if02` UART B).
-- **Windows:** two COM ports; Device Manager shows which interface (`MI_00` UART A, `MI_02` UART B) each one is.
+- **macOS:** two `/dev/cu.usbmodem…` ports; the one whose name ends with the higher number is UART A.
+- **Linux:** `/dev/ttyACM<n>`; `/dev/serial/by-id/` names each one with its interface number (`-if02` UART A, `-if00` UART B).
+- **Windows:** two COM ports; Device Manager shows which interface (`MI_02` UART A, `MI_00` UART B) each one is.
 
 ### The FPGA's clock
 
