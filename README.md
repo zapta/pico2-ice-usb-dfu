@@ -6,7 +6,7 @@
 USB firmware for the RP2350 on the [pico2-ice](https://github.com/tinyvision-ai-inc/pico-ice) board, the RP2350B with a Lattice iCE40UP5K FPGA. Install it once on the RP2350, and the board shows up on your computer as one USB device with:
 
 - **DFU**, to program the FPGA with standard tools such as [dfu-util](https://dfu-util.sourceforge.net/): write the FPGA's flash (and read it back), or load a design straight into the FPGA's configuration memory (CRAM) for a quick try.
-- **A 48 MHz clock** for the FPGA, from the moment the firmware starts.
+- **A 12 MHz clock** for the FPGA, from the moment the firmware starts.
 - **Two USB serial ports**, each bridged to a UART wired to the FPGA, so a design can talk to the computer on two channels at once, for example one for data and one for debugging.
 
 No driver to install on macOS, Linux or Windows 10 and later.
@@ -58,7 +58,7 @@ dfu-util -d 1209:b1c0 -a 0 -U flash.bin
 
 With several boards plugged in, pick one by its serial number with `-S <serial>` (`dfu-util -l` lists them).
 
-DFU reports errors as DFU errors, so `dfu-util` fails when something goes wrong: a file larger than the flash, an erase or write that doesn't finish, a page that doesn't read back as written, or a CRAM bitstream the FPGA doesn't start (the FPGA then starts from the flash again). During a download the FPGA is held in reset; afterwards it starts again.
+DFU reports errors as DFU errors, so `dfu-util` fails when something goes wrong: a file larger than the flash, an erase or write that doesn't finish, a page that doesn't read back as written, or a bitstream the FPGA doesn't start: in CRAM (the FPGA then starts from the flash again), or written to the flash (data that isn't a bitstream, with no iCE40 sync word near its start, can be written to the flash without starting). During a download the FPGA is held in reset; afterwards it starts again.
 
 ### The serial ports
 
@@ -77,9 +77,9 @@ How the ports are named:
 
 ### The FPGA's clock
 
-The RP2350 gives the FPGA a 48 MHz clock on its GPIO 21 (`ICE_CLK`, the FPGA's pin 35), from the USB PLL, so it's there as soon as the firmware starts.
+The RP2350 gives the FPGA a 12 MHz clock on its GPIO 21 (`ICE_CLK`, the FPGA's pin 35): the board's crystal, with no PLL, so it's there as soon as the firmware starts and has little jitter.
 
-It's the same clock as the pico-ice SDK's default (`ICE_FPGA_DEFAULT_FREQUENCY`, 48 MHz from the USB PLL), so designs written for the pico2-ice's 48 MHz clock work unchanged. The board's MicroPython firmware gives no clock until a script starts one (tinyVision's examples ask for 48 MHz), and the older pico-ice default firmware (RP2040) gives 12 MHz.
+12 MHz is the clock of most iCE40 boards (the UPduino, the iCESugar, the Alhambra II, the older pico-ice's default firmware), so their designs need only new pins, and it leaves room for designs that don't reach higher speeds. A design that needs more can multiply it with the FPGA's PLL (pin 35 is the PLL's clock input) or use the FPGA's own 48 MHz oscillator (`SB_HFOSC`). Other pico2-ice firmware differs: the pico-ice SDK's default is 48 MHz (`ICE_FPGA_DEFAULT_FREQUENCY`), and the board's MicroPython firmware gives no clock until a script starts one.
 
 ### Linux permissions
 
