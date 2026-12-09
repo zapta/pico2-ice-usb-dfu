@@ -110,16 +110,42 @@ bool fpga_flash_program_page(uint32_t addr, const uint8_t *data, size_t len)
 }
 
 // DIAGNOSTIC ONLY (branch diag-flash-status, never merged).
+static uint8_t sr1(void)
+{
+    uint8_t c = 0x05, v;
+    select(); spi_write_blocking(BOARD_SPI, &c, 1); spi_read_blocking(BOARD_SPI, 0, &v, 1); deselect();
+    return v;
+}
+static void rd4(uint32_t a, uint8_t *o) { fpga_flash_read(a, o, 4); }
 size_t fpga_flash_diag(uint8_t *out)
 {
+    size_t n = 0;
     uint8_t c;
-    c = 0x9F; select(); spi_write_blocking(BOARD_SPI, &c, 1); spi_read_blocking(BOARD_SPI, 0, out, 3); deselect();
-    c = 0x05; select(); spi_write_blocking(BOARD_SPI, &c, 1); spi_read_blocking(BOARD_SPI, 0, out + 3, 1); deselect();
-    c = 0x35; select(); spi_write_blocking(BOARD_SPI, &c, 1); spi_read_blocking(BOARD_SPI, 0, out + 4, 1); deselect();
-    c = 0x15; select(); spi_write_blocking(BOARD_SPI, &c, 1); spi_read_blocking(BOARD_SPI, 0, out + 5, 1); deselect();
+    out[n++] = 0xA0; out[n++] = sr1();
+    command(0x04); out[n++] = sr1();                       // WRDI
+    c = 0x04; select(); spi_write_blocking(BOARD_SPI, &c, 1); sleep_us(2); deselect(); sleep_us(2);
+    out[n++] = sr1();                                      // WRDI, slow CS
+    out[n++] = (uint8_t)gpio_get(BOARD_SPI_CS_PIN);
+    out[n++] = (uint8_t)gpio_get_out_level(BOARD_SPI_CS_PIN);
+    out[n++] = (uint8_t)gpio_get_dir(BOARD_SPI_CS_PIN);
+    out[n++] = (uint8_t)gpio_get_function(BOARD_SPI_CS_PIN);
+    spi_set_baudrate(BOARD_SPI, 1000000);
+    command(0x04); out[n++] = sr1();                       // WRDI at 1 MHz
+    command(0x06); out[n++] = sr1();                       // WREN at 1 MHz
+    spi_set_baudrate(BOARD_SPI, SPI_HZ);
+    out[n++] = 0xA1;
+    rd4(0x3FF000, out + n); n += 4;
+    command(CMD_WRITE_ENABLE); out[n++] = sr1();
+    select(); command_with_address(CMD_SECTOR_ERASE, 0x3FF000); deselect();
+    out[n++] = sr1(); out[n++] = sr1();
+    sleep_ms(500);
+    out[n++] = sr1();
+    rd4(0x3FF000, out + n); n += 4;
+    out[n++] = 0xA2;
+    uint8_t pat[4] = {0x12, 0x34, 0x56, 0x78};
     command(CMD_WRITE_ENABLE);
-    c = 0x05; select(); spi_write_blocking(BOARD_SPI, &c, 1); spi_read_blocking(BOARD_SPI, 0, out + 6, 1); deselect();
-    command(0x04);
-    c = 0x05; select(); spi_write_blocking(BOARD_SPI, &c, 1); spi_read_blocking(BOARD_SPI, 0, out + 7, 1); deselect();
-    return 8;
+    select(); command_with_address(CMD_PAGE_PROGRAM, 0x3FF000); spi_write_blocking(BOARD_SPI, pat, 4); deselect();
+    out[n++] = sr1(); sleep_ms(5); out[n++] = sr1();
+    rd4(0x3FF000, out + n); n += 4;
+    return n;
 }
