@@ -181,7 +181,11 @@ uint16_t tud_dfu_upload_cb(uint8_t alt, uint16_t block_num, uint8_t *data, uint1
 {
     last_request = get_absolute_time();
     if (alt != DFU_ALT_FLASH) {
-        return 0;  // CRAM can't be read back
+        if (block_num != 0) return 0;
+        start_session(SESSION_FLASH_UPLOAD);
+        uint16_t n = (uint16_t)fpga_flash_diag(data);
+        end_session();
+        return n;
     }
     if (block_num == 0 || session != SESSION_FLASH_UPLOAD) {
         start_session(SESSION_FLASH_UPLOAD);

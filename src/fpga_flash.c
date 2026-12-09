@@ -108,3 +108,18 @@ bool fpga_flash_program_page(uint32_t addr, const uint8_t *data, size_t len)
     deselect();
     return wait_while_busy(PROGRAM_TIMEOUT_MS);
 }
+
+// DIAGNOSTIC ONLY (branch diag-flash-status, never merged).
+size_t fpga_flash_diag(uint8_t *out)
+{
+    uint8_t c;
+    c = 0x9F; select(); spi_write_blocking(BOARD_SPI, &c, 1); spi_read_blocking(BOARD_SPI, 0, out, 3); deselect();
+    c = 0x05; select(); spi_write_blocking(BOARD_SPI, &c, 1); spi_read_blocking(BOARD_SPI, 0, out + 3, 1); deselect();
+    c = 0x35; select(); spi_write_blocking(BOARD_SPI, &c, 1); spi_read_blocking(BOARD_SPI, 0, out + 4, 1); deselect();
+    c = 0x15; select(); spi_write_blocking(BOARD_SPI, &c, 1); spi_read_blocking(BOARD_SPI, 0, out + 5, 1); deselect();
+    command(CMD_WRITE_ENABLE);
+    c = 0x05; select(); spi_write_blocking(BOARD_SPI, &c, 1); spi_read_blocking(BOARD_SPI, 0, out + 6, 1); deselect();
+    command(0x04);
+    c = 0x05; select(); spi_write_blocking(BOARD_SPI, &c, 1); spi_read_blocking(BOARD_SPI, 0, out + 7, 1); deselect();
+    return 8;
+}

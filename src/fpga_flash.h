@@ -26,4 +26,6 @@ void fpga_flash_read(uint32_t addr, uint8_t *buf, size_t len);
 bool fpga_flash_erase_sector(uint32_t addr);
 bool fpga_flash_program_page(uint32_t addr, const uint8_t *data, size_t len);
 
+size_t fpga_flash_diag(uint8_t *out);
+
 #endif
