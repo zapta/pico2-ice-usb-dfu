@@ -33,10 +33,25 @@ typedef enum {
 
 static session_t session = SESSION_NONE;
 static uint32_t offset;            // bytes written or read so far
+static bool flash_bitstream;       // the flash download is an FPGA bitstream
 static absolute_time_t last_request;
 
 // Each page written is read back into this, to verify it.
 static uint8_t verify_buffer[FPGA_FLASH_PAGE_SIZE];
+
+// An iCE40 bitstream has its sync word near its start, after a short
+// comment (Lattice TN1248).
+static const uint8_t ICE40_SYNC[] = {0x7E, 0xAA, 0x99, 0x7E};
+
+static bool has_ice40_sync(const uint8_t *data, uint32_t len)
+{
+    for (uint32_t i = 0; i + sizeof ICE40_SYNC <= len; i++) {
+        if (memcmp(data + i, ICE40_SYNC, sizeof ICE40_SYNC) == 0) {
+            return true;
+        }
+    }
+    return false;
+}
 
 // --- Sessions ---
 
@@ -133,6 +148,9 @@ void tud_dfu_download_cb(uint8_t alt, uint16_t block_num, uint8_t const *data, u
     }
 
     uint8_t status = DFU_STATUS_OK;
+    if (session == SESSION_FLASH_DOWNLOAD && offset == 0) {
+        flash_bitstream = has_ice40_sync(data, length);
+    }
     if (session == SESSION_CRAM_DOWNLOAD) {
         fpga_cram_write(data, length);
         offset += length;
@@ -150,12 +168,13 @@ void tud_dfu_manifest_cb(uint8_t alt)
 {
     (void)alt;
     last_request = get_absolute_time();
-    bool cram = session == SESSION_CRAM_DOWNLOAD;
+    bool must_start = session == SESSION_CRAM_DOWNLOAD
+                   || (session == SESSION_FLASH_DOWNLOAD && flash_bitstream);
     bool started = end_session();
-    // A flash download succeeds even when the data isn't a design the
-    // FPGA starts (it may be data for the design). A CRAM download is
-    // only a bitstream, so one that doesn't start is an error.
-    tud_dfu_finish_flashing(cram && !started ? DFU_STATUS_ERR_FIRMWARE : DFU_STATUS_OK);
+    // A CRAM download is only a bitstream, and a flash download that
+    // starts like one is one: if the FPGA doesn't start, it's an error.
+    // Other flash data (such as data for the design) succeeds anyway.
+    tud_dfu_finish_flashing(must_start && !started ? DFU_STATUS_ERR_FIRMWARE : DFU_STATUS_OK);
 }
 
 uint16_t tud_dfu_upload_cb(uint8_t alt, uint16_t block_num, uint8_t *data, uint16_t length)

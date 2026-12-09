@@ -9,8 +9,9 @@
 // --- FPGA control ---
 #define BOARD_FPGA_CRESET_PIN   31  // ICE_RST: low holds the FPGA in reset
 #define BOARD_FPGA_CDONE_PIN    40  // ICE_DONE: high once the FPGA is configured
+                                    // (open drain: the FPGA only pulls it low)
 #define BOARD_FPGA_CLOCK_PIN    21  // ICE_CLK, FPGA pin 35, driven by clock GPOUT0
-#define BOARD_FPGA_CLOCK_HZ     48000000u
+#define BOARD_FPGA_CLOCK_HZ     12000000u  // the board's 12 MHz crystal
 
 // --- SPI bus shared by the RP2350, the FPGA and the FPGA's flash ---
 // One chip select serves both the flash and the FPGA's configuration
@@ -38,7 +39,9 @@
 #define BOARD_UART_B_TX_PIN     24  // -> FPGA pin 26
 #define BOARD_UART_B_RX_PIN     25  // <- FPGA pin 23
 
-// The board's RGB LED (GPIO 0, 1, 9) is wired to the FPGA too; this
-// firmware leaves those pins alone so FPGA designs can drive the LED.
+// The board has two RGB LEDs. D2 is the RP2350's (GPIO 0, 1, 9: LED_R,
+// LED_G, LED_B on the schematic); this firmware doesn't use it and
+// leaves those pins as inputs, so it stays off. D4 (ICE_LED_*) is the
+// FPGA's, on its RGB LED driver pads: FPGA designs drive it.
 
 #endif

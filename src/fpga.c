@@ -58,14 +58,18 @@ bool fpga_boot_from_flash(void)
 
 void fpga_init(void)
 {
+    // CDONE is open drain: the FPGA pulls it low until it's configured.
+    // The pad's default pull-down would fight that, so pull it up.
     gpio_init(BOARD_FPGA_CDONE_PIN);
+    gpio_set_pulls(BOARD_FPGA_CDONE_PIN, true, false);
     gpio_init(BOARD_FPGA_CRESET_PIN);
     fpga_hold_reset();
 
-    // The FPGA's clock comes from the USB PLL (48 MHz), divided by 1.
+    // The FPGA's clock is the board's crystal (12 MHz), divided by 1:
+    // no PLL, so the least jitter.
     clock_gpio_init(BOARD_FPGA_CLOCK_PIN,
-                    CLOCKS_CLK_GPOUT0_CTRL_AUXSRC_VALUE_CLKSRC_PLL_USB,
-                    (float)clock_get_hz(clk_usb) / BOARD_FPGA_CLOCK_HZ);
+                    CLOCKS_CLK_GPOUT0_CTRL_AUXSRC_VALUE_XOSC_CLKSRC,
+                    (float)XOSC_HZ / BOARD_FPGA_CLOCK_HZ);
 
     fpga_boot_from_flash();
 }
