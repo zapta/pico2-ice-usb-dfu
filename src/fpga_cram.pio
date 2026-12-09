@@ -1,0 +1,14 @@
+; SPDX-License-Identifier: MIT OR Apache-2.0
+;
+; Sends a bitstream to the iCE40's SPI configuration port, most
+; significant bit first, one bit every 4 PIO cycles.
+;
+; OUT pin: the data line to the FPGA. Side-set pin: the clock.
+; The FPGA samples the data on the clock's rising edge. Between
+; bytes, and when the FIFO is empty, the clock stays high.
+
+.program fpga_cram
+.side_set 1 opt
+    nop             side 1      ; rising edge: the FPGA samples the bit
+    out x, 1                    ; next bit (stalls here when the FIFO is empty)
+    mov pins, x [1] side 0      ; falling edge: put the bit on the line
