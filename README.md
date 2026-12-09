@@ -6,6 +6,7 @@
 USB firmware for the RP2350 on the [pico2-ice](https://github.com/tinyvision-ai-inc/pico-ice) board, the RP2350B with a Lattice iCE40UP5K FPGA. Install it once on the RP2350, and the board shows up on your computer as one USB device with:
 
 - **DFU**, to program the FPGA with standard tools such as [dfu-util](https://dfu-util.sourceforge.net/): write the FPGA's flash (and read it back), or load a design straight into the FPGA's configuration memory (CRAM) for a quick try.
+- **A 48 MHz clock** for the FPGA, from the moment the firmware starts.
 - **Two USB serial ports**, each bridged to a UART wired to the FPGA, so a design can talk to the computer on two channels at once, for example one for data and one for debugging.
 
 No driver to install on macOS, Linux or Windows 10 and later.
@@ -77,6 +78,8 @@ How the ports are named:
 ### The FPGA's clock
 
 The RP2350 gives the FPGA a 48 MHz clock on its GPIO 21 (`ICE_CLK`, the FPGA's pin 35), from the USB PLL, so it's there as soon as the firmware starts.
+
+It's the same clock as the pico-ice SDK's default (`ICE_FPGA_DEFAULT_FREQUENCY`, 48 MHz from the USB PLL), so designs written for the pico2-ice's 48 MHz clock work unchanged. The board's MicroPython firmware gives no clock until a script starts one (tinyVision's examples ask for 48 MHz), and the older pico-ice default firmware (RP2040) gives 12 MHz.
 
 ### Linux permissions
 
