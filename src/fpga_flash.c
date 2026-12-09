@@ -6,6 +6,7 @@
 #include "fpga.h"
 #include "hardware/gpio.h"
 #include "hardware/spi.h"
+#include "hardware/timer.h"
 #include "pico/time.h"
 
 #define SPI_HZ 10000000u
@@ -24,8 +25,17 @@
 #define ERASE_TIMEOUT_MS    500
 #define PROGRAM_TIMEOUT_MS  10
 
-static void select(void)   { gpio_put(BOARD_SPI_CS_PIN, 0); }
-static void deselect(void) { gpio_put(BOARD_SPI_CS_PIN, 1); }
+static void select(void) { gpio_put(BOARD_SPI_CS_PIN, 0); }
+
+// The flash needs its chip select high for at least 50 ns between two
+// commands (W25Q32 tSHSL). Without the wait, the RP2350 raises and lowers
+// it within a few ns, the flash sees Write Enable and the erase or
+// program after it as one command, and ignores both.
+static void deselect(void)
+{
+    gpio_put(BOARD_SPI_CS_PIN, 1);
+    busy_wait_us_32(1);
+}
 
 static void command(uint8_t cmd)
 {
