@@ -20,10 +20,13 @@
 #include "pico/unique_id.h"
 #include "tusb.h"
 
-// pid.codes test VID/PID pair, shared by open hardware projects.
+// The pico-ice's VID/PID, which pid.codes assigns to tinyVision.ai
+// (https://pid.codes/1209/B1C0/). Its own SDK firmware reports the
+// product name "pico-ice"; this one reports "pico2-ice-dfu", so tools
+// can tell them apart.
 #define USB_VID         0x1209
 #define USB_PID         0xB1C0
-#define USB_BCD_DEVICE  0x0300
+#define USB_BCD_DEVICE  0x0400
 
 enum {
     ITF_UART_B_CTRL = 0,
@@ -172,7 +175,7 @@ bool tud_vendor_control_xfer_cb(uint8_t rhport, uint8_t stage, tusb_control_requ
 
 static const char *const strings[] = {
     [STR_MANUFACTURER] = "pico2-ice-usb-dfu",
-    [STR_PRODUCT]      = "pico2-ice",
+    [STR_PRODUCT]      = "pico2-ice-dfu",
     [STR_UART_A]       = "UART A (FPGA pins 9 RX, 11 TX)",
     [STR_UART_B]       = "UART B (FPGA pins 26 RX, 23 TX)",
     [STR_DFU_FLASH]    = "Flash",

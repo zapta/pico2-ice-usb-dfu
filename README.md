@@ -29,8 +29,8 @@ Download `pico2-ice-usb-dfu-<date>.uf2` from the [release marked **Latest**](htt
 
 | What | Value |
 | --- | --- |
-| Vendor and product ID | `1209:b1c0` (a [pid.codes](https://pid.codes) test ID) |
-| Product name | `pico2-ice` |
+| Vendor and product ID | `1209:b1c0`, the pico-ice's ID, which [pid.codes](https://pid.codes/1209/B1C0/) assigns to tinyVision.ai |
+| Product name | `pico2-ice-dfu` (tinyVision's own firmware reports `pico-ice`) |
 | Serial number | the RP2350's unique ID |
 | Interfaces 0–1 | serial port **UART B** |
 | Interfaces 2–3 | serial port **UART A** |
