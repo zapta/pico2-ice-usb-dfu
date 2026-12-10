@@ -11,8 +11,6 @@ USB firmware for the RP2350 on the [pico2-ice](https://github.com/tinyvision-ai-
 
 No driver to install on macOS, Linux or Windows 10 and later.
 
-This repo is independent: it doesn't follow the pico-ice SDK or its firmware and isn't compatible with them.
-
 ## Getting the firmware
 
 Download `pico2-ice-usb-dfu-<date>.uf2` from the [release marked **Latest**](https://github.com/zapta/pico2-ice-usb-dfu/releases/latest): it's a build that was tried on a board. Every push to `main`, and a daily build, also make a dated pre-release; those are development builds. The release page has the install steps.
