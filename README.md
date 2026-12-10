@@ -3,6 +3,9 @@
 [![build](https://img.shields.io/github/actions/workflow/status/zapta/pico2-ice-usb-dfu/build.yaml?branch=main&label=build)](https://github.com/zapta/pico2-ice-usb-dfu/actions/workflows/build.yaml)
 [![License: MIT or Apache 2.0](https://img.shields.io/badge/License-MIT%20or%20Apache%202.0-blue)](#license)
 
+> [!IMPORTANT]
+> **Not a long-term home.** This repo demonstrates using the pico2-ice board with a DFU bootloader and with [Logix IDE](https://www.openlogix.org/ide/) (see [Logix IDE examples](#logix-ide-examples)). It isn't a long-term, maintained home for this code.
+
 USB firmware for the RP2350 on the [pico2-ice](https://github.com/tinyvision-ai-inc/pico-ice) board, the RP2350B with a Lattice iCE40UP5K FPGA. Install it once on the RP2350, and the board shows up on your computer as one USB device with:
 
 - **DFU**, to program the FPGA with standard tools such as [dfu-util](https://dfu-util.sourceforge.net/): write the FPGA's flash (and read it back), or load a design straight into the FPGA's configuration memory (CRAM) for a quick try.
