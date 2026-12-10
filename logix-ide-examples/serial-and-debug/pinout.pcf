@@ -1,0 +1,9 @@
+# Pins of pico2-ice (DFU) used by main.v.
+
+# clk: 12 MHz clock.
+set_io clk 35
+
+# uart: the first USB serial port, UART A. The debugger uses the second,
+# uart2 (UART B), and takes its pins from the board.
+set_io uart_tx 11
+set_io uart_rx 9

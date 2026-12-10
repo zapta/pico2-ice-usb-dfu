@@ -1,0 +1,6 @@
+# Logix IDE project settings.
+board = "pico2-ice-dfu"
+summary = "Shows red, green and blue on the RGB LED, then off, about a second each."
+notes = [
+  "The clock comes from the RP2350's firmware: 12 MHz with the DFU plus two UARTs firmware. With another firmware, each color may last longer or shorter.",
+]

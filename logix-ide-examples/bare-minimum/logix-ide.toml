@@ -1,0 +1,3 @@
+# Logix IDE project settings.
+board = "pico2-ice-dfu"
+summary = "The board's pins, ready for your design."

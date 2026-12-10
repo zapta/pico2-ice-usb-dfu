@@ -1,0 +1,31 @@
+#:schema https://www.openlogix.org/schemas/logix-debug-v1.json
+# What Debug shows for this example: Project > Debug (the bug button) asks
+# which nets to debug, with these ticked. The debugger talks to the computer
+# over UART B (uart2), one of the board's two USB serial ports, so UART A
+# (uart) stays free for the design's own serial port and the Serial Monitor.
+clock = "clk"
+uplink = { kind = "uart", resource = "uart2" }
+
+# Drive 1 to echo letters in uppercase.
+[[drive]]
+net = "main.uppercase"
+format = "bin"
+
+[[watch]]
+net = "main.char_count"
+format = "dec"
+color = "green"
+
+[[watch]]
+net = "main.last_char"
+format = "hex"
+color = "blue"
+
+[[watch]]
+net = "main.uppercase"
+format = "bin"
+color = "orange"
+
+[panel]
+refresh_ms = 100
+window_s = 30
