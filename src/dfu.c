@@ -20,6 +20,7 @@
 #include "fpga_cram.h"
 #include "fpga_flash.h"
 #include "pico/time.h"
+#include "status_led.h"
 #include "tusb.h"
 
 #define SESSION_IDLE_MS 2000
@@ -61,6 +62,7 @@ static bool end_session(void)
 {
     session_t ended = session;
     session = SESSION_NONE;
+    status_led_set_busy(false);
     switch (ended) {
     case SESSION_FLASH_DOWNLOAD:
     case SESSION_FLASH_UPLOAD:
@@ -84,6 +86,7 @@ static void start_session(session_t s)
     end_session();
     session = s;
     offset = 0;
+    status_led_set_busy(true);
     if (s == SESSION_CRAM_DOWNLOAD) {
         fpga_cram_open();
     } else {
@@ -160,6 +163,7 @@ void tud_dfu_download_cb(uint8_t alt, uint16_t block_num, uint8_t const *data, u
 
     if (status != DFU_STATUS_OK) {
         end_session();
+        status_led_set_error(true);
     }
     tud_dfu_finish_flashing(status);
 }
@@ -174,7 +178,9 @@ void tud_dfu_manifest_cb(uint8_t alt)
     // A CRAM download is only a bitstream, and a flash download that
     // starts like one is one: if the FPGA doesn't start, it's an error.
     // Other flash data (such as data for the design) succeeds anyway.
-    tud_dfu_finish_flashing(must_start && !started ? DFU_STATUS_ERR_FIRMWARE : DFU_STATUS_OK);
+    bool failed = must_start && !started;
+    status_led_set_error(failed);
+    tud_dfu_finish_flashing(failed ? DFU_STATUS_ERR_FIRMWARE : DFU_STATUS_OK);
 }
 
 uint16_t tud_dfu_upload_cb(uint8_t alt, uint16_t block_num, uint8_t *data, uint16_t length)
