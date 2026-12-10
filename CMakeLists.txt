@@ -24,6 +24,7 @@ set(FIRMWARE_SOURCES
     src/fpga_flash.c
     src/fpga_cram.c
     src/dfu.c
+    src/status_led.c
     src/uart_bridge.c
     src/usb_descriptors.c
 )
@@ -43,6 +44,7 @@ target_link_libraries(pico2-ice-usb-dfu PRIVATE
     pico_unique_id
     hardware_clocks
     hardware_pio
+    hardware_pwm
     hardware_spi
     hardware_uart
     tinyusb_device

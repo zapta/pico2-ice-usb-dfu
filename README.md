@@ -76,6 +76,20 @@ How the ports are named:
 - **Linux:** `/dev/ttyACM<n>`; `/dev/serial/by-id/` names each one with its interface number (`-if02` UART A, `-if00` UART B).
 - **Windows:** two COM ports; Device Manager shows which interface (`MI_02` UART A, `MI_00` UART B) each one is.
 
+### The status LED
+
+The RP2350's RGB LED (D2) shows the firmware's state, dimly, in steady colors:
+
+| D2 | Meaning |
+|---|---|
+| Off | No power |
+| Amber | Powered, but no computer is using the board (not connected yet, or suspended) |
+| Green | Ready: a computer is connected |
+| Blue | A DFU download or upload is in progress |
+| Red | The last download failed; it stays red until a download succeeds or the board restarts |
+
+The other RGB LED (D4) is the FPGA's: designs drive it.
+
 ### The FPGA's clock
 
 The RP2350 gives the FPGA a 12 MHz clock on its GPIO 21 (`ICE_CLK`, the FPGA's pin 35): the board's crystal, with no PLL, so it's there as soon as the firmware starts and has little jitter.

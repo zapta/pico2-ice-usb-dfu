@@ -39,9 +39,15 @@
 #define BOARD_UART_B_TX_PIN     24  // -> FPGA pin 26
 #define BOARD_UART_B_RX_PIN     25  // <- FPGA pin 23
 
-// The board has two RGB LEDs. D2 is the RP2350's (GPIO 0, 1, 9: LED_R,
-// LED_G, LED_B on the schematic); this firmware doesn't use it and
-// leaves those pins as inputs, so it stays off. D4 (ICE_LED_*) is the
-// FPGA's, on its RGB LED driver pads: FPGA designs drive it.
+// The board has two RGB LEDs. D2 is the RP2350's alone: its cathodes go
+// through 1 kOhm resistors (R17, R18, R19) to GPIO 1 (LED_R), GPIO 0
+// (LED_G) and GPIO 9 (LED_B), and nothing else is on those nets (the
+// schematic, Board/Rev2/pico2-ice.kicad_sch in tinyvision-ai-inc/pico2-ice;
+// pico-ice-sdk's boards/pico2_ice.h agrees). Active low. status_led.c
+// shows the firmware's state on it. D4 (ICE_LED_*) is the FPGA's, on its
+// RGB LED driver pads: FPGA designs drive it.
+#define BOARD_LED_RED_PIN       1
+#define BOARD_LED_GREEN_PIN     0
+#define BOARD_LED_BLUE_PIN      9
 
 #endif
