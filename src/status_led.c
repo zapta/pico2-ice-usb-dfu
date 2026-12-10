@@ -17,13 +17,13 @@
 // 15 kHz, far too fast to flicker.
 #define PWM_WRAP 9999u
 
-// The levels, in counts out of PWM_WRAP + 1 (50 is 0.5% of the time).
+// The levels, in counts out of PWM_WRAP + 1 (100 is 1% of the time).
 // Green and blue get more, since with the same resistor and their
 // higher forward voltage they get less current than red: these look
 // about as bright as each other. Change them here.
-#define LEVEL_RED   50u
-#define LEVEL_GREEN 75u
-#define LEVEL_BLUE  150u
+#define LEVEL_RED   100u
+#define LEVEL_GREEN 150u
+#define LEVEL_BLUE  300u
 
 typedef struct {
     uint16_t red, green, blue;
