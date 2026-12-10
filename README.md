@@ -105,6 +105,12 @@ echo 'SUBSYSTEM=="usb", ATTR{idVendor}=="1209", ATTR{idProduct}=="b1c0", MODE="0
 sudo udevadm control --reload-rules && sudo udevadm trigger
 ```
 
+## Logix IDE examples
+
+[`logix-ide-examples/`](logix-ide-examples) has eight [Logix IDE](https://www.openlogix.org/ide/) examples for the pico2-ice with this firmware: `bare-minimum`, `blinky`, `rgb-led`, `rgb-fade`, `serial`, `debug-demo`, `serial-and-debug` and `forth-engine`. Each one is a Logix IDE project with the board as a custom board, `boards/pico2-ice-dfu.json`, so it works without the board being in Logix IDE's list of supported boards. To try one, copy its folder and open it in Logix IDE; Upload programs the board through this firmware's DFU interface.
+
+This is a temporary place for them, and for this firmware, until the firmware finds a stable home and the board is added to [Logix Catalog](https://github.com/openlogix/logix-catalog), the supported boards of Open Logix tools.
+
 ## Building it
 
 You need `cmake`, a host C compiler and the [Arm GNU toolchain](https://developer.arm.com/downloads/-/arm-gnu-toolchain-downloads) (`arm-none-eabi-gcc`) on your `PATH`. Then:

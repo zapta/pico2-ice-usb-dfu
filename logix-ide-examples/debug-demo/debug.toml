@@ -1,0 +1,51 @@
+#:schema https://www.openlogix.org/schemas/logix-debug-v1.json
+# What Debug shows for this example: Project > Debug (the bug button) asks
+# which nets to debug, with these ticked. The Debugger window saves its
+# layout here (the rows' order, formats and colors, the read rate and the
+# chart span), so it opens the same way next time.
+clock = "clk"
+uplink = { kind = "uart", resource = "uart" }
+
+# Drive 1 or 0 to hold the LED on or off.
+[[drive]]
+net = "main.pwm"
+format = "bin"
+
+# Drive a value, 0 to 255, to hold the LED at that brightness.
+[[drive]]
+net = "main.brightness"
+format = "dec"
+
+# Drive a value to change the fade's speed: 0 stops it, 44 is twice as fast.
+[[drive]]
+net = "main.speed"
+format = "dec"
+
+# Pulse it to turn the fade around.
+[[drive]]
+net = "main.reverse"
+format = "bin"
+
+[[watch]]
+net = "main.speed"
+format = "dec"
+color = "purple"
+
+[[watch]]
+net = "main.level"
+format = "dec"
+color = "green"
+
+[[watch]]
+net = "main.brightness"
+format = "dec"
+color = "blue"
+
+[[watch]]
+net = "main.direction"
+format = "bin"
+color = "orange"
+
+[panel]
+refresh_ms = 100
+window_s = 30

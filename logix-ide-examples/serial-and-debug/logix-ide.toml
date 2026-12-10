@@ -1,0 +1,7 @@
+# Logix IDE project settings.
+board = "pico2-ice-dfu"
+summary = "Echoes what you type on one USB serial port, while the debugger runs on the other."
+notes = [
+  "Uses both of the board's USB serial ports: UART A (interface 2) for the Serial Monitor, UART B (interface 0) for the debugger.",
+  "Not yet tried on the board.",
+]

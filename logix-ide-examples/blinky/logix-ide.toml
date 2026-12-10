@@ -1,0 +1,6 @@
+# Logix IDE project settings.
+board = "pico2-ice-dfu"
+summary = "Blinks the RGB LED in green about once a second."
+notes = [
+  "The clock comes from the RP2350, whose firmware sets its frequency; the DFU plus two UARTs firmware gives it 12 MHz, from the RP2350's crystal.",
+]

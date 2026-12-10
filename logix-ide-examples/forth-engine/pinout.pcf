@@ -1,0 +1,19 @@
+# Pins of pico2-ice used by main.v.
+
+# clk: 12 MHz clock.
+set_io clk 35
+
+# uart: UART A, the USB serial port named iCE40 UART.
+set_io uart_tx 11
+set_io uart_rx 9
+
+# rgb_led: RGB LED (active low; on the RGB LED driver pads).
+set_io rgb_led[0] 41
+set_io rgb_led[1] 39
+set_io rgb_led[2] 40
+
+# flash: the SPI flash memory (it also holds the FPGA's design).
+set_io flash_cs_n 16
+set_io flash_sck 15
+set_io flash_mosi 14
+set_io flash_miso 17

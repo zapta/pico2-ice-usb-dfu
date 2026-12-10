@@ -1,0 +1,6 @@
+# Logix IDE project settings.
+board = "pico2-ice-dfu"
+summary = "Echoes what you type over the USB serial port, and greets you after 5 seconds of quiet."
+notes = [
+  "The clock comes from the RP2350, whose firmware sets its frequency; the DFU plus two UARTs firmware gives it 12 MHz, from the RP2350's crystal.",
+]

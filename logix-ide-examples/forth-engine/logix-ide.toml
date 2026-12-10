@@ -1,0 +1,9 @@
+# Logix IDE project settings.
+board = "pico2-ice-dfu"
+summary = "A small computer made in the FPGA, running Forth: type at it over the USB serial port, make your own words, and SAVE them in the board's flash."
+notes = [
+  "The clock comes from the RP2350, whose firmware sets its frequency; the DFU plus two UARTs firmware gives it 12 MHz, from the RP2350's crystal.",
+  "Uses UART A (interface 2), the second of the board's two USB serial ports.",
+  "Not yet tried on the board.",
+  "Its README.md (Project > Show Project Folder) has a benchmark that times the CPU.",
+]
